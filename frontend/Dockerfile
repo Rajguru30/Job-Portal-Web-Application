@@ -1,0 +1,9 @@
+FROM node:18
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+# serve using simple static server
+RUN npm install -g serve
+CMD ["serve","-s","build","-l","3000"]
